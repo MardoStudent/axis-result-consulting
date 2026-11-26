@@ -236,9 +236,17 @@ export default function BrandDiagnosticForm() {
     }
   };
 
+  // Le logo ramène au site principal, dans un nouvel onglet (le client ne perd
+  // pas ses réponses en cours).
   const AxisMark = () => (
-    <div className="inline-flex items-center gap-2">
-      <div className="h-9 w-9 bg-brand-cyan flex items-center justify-center rounded-xl shadow-xs">
+    <a
+      href="/"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Découvrir Axis Result Consulting"
+      className="inline-flex items-center gap-2 group cursor-pointer"
+    >
+      <div className="h-9 w-9 bg-brand-cyan flex items-center justify-center rounded-xl shadow-xs transition-transform group-hover:scale-105">
         <svg className="h-5 w-5 text-brand-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <line x1="4" y1="20" x2="20" y2="4" />
           <polyline points="14 4 20 4 20 10" />
@@ -249,7 +257,7 @@ export default function BrandDiagnosticForm() {
         <span className="font-display font-extrabold text-sm tracking-tight text-brand-navy">AXIS RESULT</span>
         <span className="font-sans font-bold text-[8px] tracking-[0.2em] text-brand-cyan-text mt-0.5">CONSULTING</span>
       </div>
-    </div>
+    </a>
   );
 
   return (
@@ -494,10 +502,21 @@ export default function BrandDiagnosticForm() {
           )}
         </AnimatePresence>
 
-        {/* Pied discret */}
-        <p className="text-center text-3xs text-brand-navy/40 mt-8 font-mono">
-          Axis Result Consulting · Diagnostic de marque · Confidentiel
-        </p>
+        {/* Pied discret + porte vers le site principal */}
+        <div className="text-center mt-8 space-y-3">
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-3xs font-bold uppercase tracking-wider text-brand-cyan-text hover:text-brand-navy transition-colors"
+          >
+            Découvrir Axis Result Consulting
+            <ArrowRight className="h-3 w-3" />
+          </a>
+          <p className="text-3xs text-brand-navy/40 font-mono">
+            Axis Result Consulting · Diagnostic de marque · Confidentiel
+          </p>
+        </div>
       </div>
     </div>
   );
